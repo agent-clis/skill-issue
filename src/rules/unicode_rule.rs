@@ -157,7 +157,10 @@ mod tests {
         // ❤️ = U+2764 + U+FE0F
         let file = make_file("I \u{2764}\u{FE0F} Rust");
         let findings = rule.check(&file);
-        assert!(findings.is_empty(), "expected no findings for ❤️, got: {findings:?}");
+        assert!(
+            findings.is_empty(),
+            "expected no findings for ❤️, got: {findings:?}"
+        );
     }
 
     #[test]
@@ -166,7 +169,10 @@ mod tests {
         // ☀️ = U+2600 + U+FE0F
         let file = make_file("Weather: \u{2600}\u{FE0F}");
         let findings = rule.check(&file);
-        assert!(findings.is_empty(), "expected no findings for ☀️, got: {findings:?}");
+        assert!(
+            findings.is_empty(),
+            "expected no findings for ☀️, got: {findings:?}"
+        );
     }
 
     #[test]
@@ -174,7 +180,10 @@ mod tests {
         let rule = UnicodeRule;
         let file = make_file("Fun: \u{2764}\u{FE0F} \u{2600}\u{FE0F} \u{2708}\u{FE0F}");
         let findings = rule.check(&file);
-        assert!(findings.is_empty(), "expected no findings for multiple emoji, got: {findings:?}");
+        assert!(
+            findings.is_empty(),
+            "expected no findings for multiple emoji, got: {findings:?}"
+        );
     }
 
     #[test]
@@ -229,6 +238,9 @@ mod tests {
         // 🔥 = U+1F525 + U+FE0F
         let file = make_file("\u{1F525}\u{FE0F}");
         let findings = rule.check(&file);
-        assert!(findings.is_empty(), "expected no findings for 🔥, got: {findings:?}");
+        assert!(
+            findings.is_empty(),
+            "expected no findings for 🔥, got: {findings:?}"
+        );
     }
 }
